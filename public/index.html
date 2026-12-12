@@ -55,65 +55,6 @@
 
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
   <script>
-    // KENDİ RENDER LİNKİNİ BURAYA YAPIŞTIR (sonda / işareti olmasın)
-    const BACKEND_URL = "<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>İki Yabancı - Anonim Sohbet</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #0d0d0f; color: #e4e4e7; display: flex; justify-content: center; height: 100vh; }
-    .container { width: 100%; max-width: 680px; display: flex; flex-direction: column; height: 100%; border-x: 1px solid #27272a; }
-    header { padding: 16px 20px; border-bottom: 1px solid #27272a; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    header h1 { font-size: 1.1rem; font-weight: 600; }
-    .online-badge { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #a1a1aa; background: #18181b; border: 1px solid #27272a; padding: 4px 10px; border-radius: 999px; }
-    .dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; }
-    .status { font-size: 0.85rem; color: #a1a1aa; }
-    #messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .msg { max-width: 75%; padding: 10px 14px; border-radius: 14px; font-size: 0.95rem; line-height: 1.4; word-wrap: break-word; }
-    .me { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
-    .stranger { align-self: flex-start; background: #27272a; color: #f4f4f5; border-bottom-left-radius: 4px; }
-    .system { align-self: center; font-size: 0.85rem; color: #71717a; margin: 6px 0; }
-    #typing { padding: 0 20px 8px; font-size: 0.8rem; color: #71717a; height: 22px; }
-    .controls { padding: 14px; border-top: 1px solid #27272a; display: flex; gap: 8px; }
-    button { padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    #nextBtn { background: #3f3f46; color: #fff; }
-    #nextBtn:hover { background: #52525b; }
-    input { flex: 1; background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 10px 14px; color: #fff; outline: none; }
-    input:disabled { opacity: 0.5; }
-    #sendBtn { background: #2563eb; color: #fff; }
-    #sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>İki Yabancı</h1>
-        <div class="online-badge">
-          <span class="dot"></span>
-          <span><strong id="onlineCount">0</strong> çevrimiçi</span>
-        </div>
-      </div>
-      <span class="status" id="status">Sunucuya bağlanılıyor...</span>
-    </header>
-    <div id="messages">
-      <div class="system">Sohbete başlamak için "Yeni Eşleşme" butonuna bas.</div>
-    </div>
-    <div id="typing"></div>
-    <div class="controls">
-      <button id="nextBtn">Yeni Eşleşme</button>
-      <input type="text" id="msgInput" placeholder="Bir mesaj yaz..." disabled />
-      <button id="sendBtn" disabled>Gönder</button>
-    </div>
-  </div>
-
-  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
-  <script>
-    // KENDİ RENDER LİNKİNİ BURAYA YAPIŞTIR (sonda / işareti olmasın)
     const BACKEND_URL = "https://sohbet-sistem.onrender.com";
 
     const socket = io(
@@ -188,112 +129,6 @@
     });
 
     socket.on('waiting', () => {
-      statusEl.textContent = 'Eşleşme aranıyor...';
-      msgInput.disabled = true;
-      sendBtn.disabled = true;
-      addSystemMsg('Türkiye’den bir yabancı bekleniyor...');
-    });
-
-    socket.on('matched', () => {
-      statusEl.textContent = 'Bağlandı';
-      msgInput.disabled = false;
-      sendBtn.disabled = false;
-      msgInput.focus();
-      addSystemMsg('Bir yabancıyla eşleştin. Merhaba de!');
-    });
-
-    socket.on('message', (text) => {
-      typingEl.textContent = '';
-      addChatMsg(text, 'stranger');
-    });
-
-    socket.on('typing', (isTyping) => {
-      typingEl.textContent = isTyping ? 'Yabancı yazıyor...' : '';
-    });
-
-    socket.on('partner_disconnected', () => {
-      statusEl.textContent = 'Bağlantı kesildi';
-      typingEl.textContent = '';
-      msgInput.disabled = true;
-      sendBtn.disabled = true;
-      addSystemMsg('Yabancı sohbetten ayrıldı.');
-    });
-  </script>
-</body>
-</html>";
-
-    const socket = io(
-      window.location.hostname === "localhost" ? window.location.origin : BACKEND_URL
-    );
-
-    const messages = document.getElementById('messages');
-    const statusEl = document.getElementById('status');
-    const onlineCountEl = document.getElementById('onlineCount');
-    const typingEl = document.getElementById('typing');
-    const nextBtn = document.getElementById('nextBtn');
-    const msgInput = document.getElementById('msgInput');
-    const sendBtn = document.getElementById('sendBtn');
-
-    let typingTimeout;
-
-    function addSystemMsg(text) {
-      const div = document.createElement('div');
-      div.className = 'system';
-      div.textContent = text;
-      messages.appendChild(div);
-      messages.scrollTop = messages.scrollHeight;
-    }
-
-    function addChatMsg(text, type) {
-      const div = document.createElement('div');
-      div.className = `msg ${type}`;
-      div.textContent = text;
-      messages.appendChild(div);
-      messages.scrollTop = messages.scrollHeight;
-    }
-
-    socket.on('connect', () => {
-      statusEl.textContent = 'Bağlanmaya hazır';
-    });
-
-    socket.on('online_count', (count) => {
-      onlineCountEl.textContent = count;
-    });
-
-    socket.on('connect_error', (err) => {
-      statusEl.textContent = 'Bağlantı kurulamadı';
-      if (err.message && err.message.includes('Türkiye')) {
-        addSystemMsg('Bu site sadece Türkiye içinden erişime açıktır.');
-      }
-    });
-
-    nextBtn.onclick = () => {
-      messages.innerHTML = '';
-      typingEl.textContent = '';
-      socket.emit('find_partner');
-    };
-
-    function sendMessage() {
-      const text = msgInput.value.trim();
-      if (!text) return;
-      socket.emit('message', text);
-      socket.emit('typing', false);
-      addChatMsg(text, 'me');
-      msgInput.value = '';
-    }
-
-    sendBtn.onclick = sendMessage;
-    msgInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') sendMessage();
-    });
-
-    msgInput.addEventListener('input', () => {
-      socket.emit('typing', true);
-      clearTimeout(typingTimeout);
-      typingTimeout = setTimeout(() => socket.emit('typing', false), 1000);
-    });
-
-    socket.on('waiting', () => {
       statusEl.textContent = 'Rastgele...';
       msgInput.disabled = true;
       sendBtn.disabled = true;
@@ -305,7 +140,7 @@
       msgInput.disabled = false;
       sendBtn.disabled = false;
       msgInput.focus();
-      addSystemMsg('Bir kullanıcyla eşleştin. Selam ver!');
+      addSystemMsg('Bir kullanıcıyla eşleştin. Selam ver!');
     });
 
     socket.on('message', (text) => {
