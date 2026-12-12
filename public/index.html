@@ -1,40 +1,228 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>İki Yabancı - Anonim Sohbet</title>
+  <title>Rastgele-TR - Anonim Sohbet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
   <style>
+    :root, [data-theme="dark"] {
+      --bg: #0d0d0f;
+      --surface: #18181b;
+      --border: #27272a;
+      --text: #e4e4e7;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --me-bg: #2563eb;
+      --me-text: #ffffff;
+      --stranger-bg: #27272a;
+      --stranger-text: #f4f4f5;
+      --next-bg: #3f3f46;
+      --next-hover: #52525b;
+      --next-text: #ffffff;
+      --btn-bg: #2563eb;
+      --btn-text: #ffffff;
+      --ring: #ffffff;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --me-bg: #2563eb;
+      --me-text: #ffffff;
+      --stranger-bg: #e2e8f0;
+      --stranger-text: #0f172a;
+      --next-bg: #e2e8f0;
+      --next-hover: #cbd5e1;
+      --next-text: #0f172a;
+      --btn-bg: #2563eb;
+      --btn-text: #ffffff;
+      --ring: #0f172a;
+    }
+
+    [data-theme="navy"] {
+      --bg: #071226;
+      --surface: #0f203d;
+      --border: #1e3a5f;
+      --text: #e2ecff;
+      --muted: #93b4e0;
+      --subtle: #6c8db8;
+      --me-bg: #3b82f6;
+      --me-text: #ffffff;
+      --stranger-bg: #172d52;
+      --stranger-text: #e2ecff;
+      --next-bg: #1e3a5f;
+      --next-hover: #2a4d7d;
+      --next-text: #ffffff;
+      --btn-bg: #3b82f6;
+      --btn-text: #ffffff;
+      --ring: #93c5fd;
+    }
+
+    [data-theme="pink"] {
+      --bg: #fff0f6;
+      --surface: #ffffff;
+      --border: #fbcfe8;
+      --text: #831843;
+      --muted: #9d174d;
+      --subtle: #be185d;
+      --me-bg: #ec4899;
+      --me-text: #ffffff;
+      --stranger-bg: #fce7f3;
+      --stranger-text: #831843;
+      --next-bg: #fbcfe8;
+      --next-hover: #f9a8d4;
+      --next-text: #831843;
+      --btn-bg: #ec4899;
+      --btn-text: #ffffff;
+      --ring: #db2777;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #0d0d0f; color: #e4e4e7; display: flex; justify-content: center; height: 100vh; }
-    .container { width: 100%; max-width: 680px; display: flex; flex-direction: column; height: 100%; border-x: 1px solid #27272a; }
-    header { padding: 16px 20px; border-bottom: 1px solid #27272a; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
     .brand { display: flex; align-items: center; gap: 10px; }
     header h1 { font-size: 1.1rem; font-weight: 600; }
-    .online-badge { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #a1a1aa; background: #18181b; border: 1px solid #27272a; padding: 4px 10px; border-radius: 999px; }
+    .online-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
     .dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; }
-    .status { font-size: 0.85rem; color: #a1a1aa; }
-    #messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .status { font-size: 0.85rem; color: var(--muted); }
+    #messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .msg { max-width: 75%; padding: 10px 14px; border-radius: 14px; font-size: 0.95rem; line-height: 1.4; word-wrap: break-word; }
-    .me { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
-    .stranger { align-self: flex-start; background: #27272a; color: #f4f4f5; border-bottom-left-radius: 4px; }
-    .system { align-self: center; font-size: 0.85rem; color: #71717a; margin: 6px 0; }
-    #typing { padding: 0 20px 8px; font-size: 0.8rem; color: #71717a; height: 22px; }
-    .controls { padding: 14px; border-top: 1px solid #27272a; display: flex; gap: 8px; }
-    button { padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    #nextBtn { background: #3f3f46; color: #fff; }
-    #nextBtn:hover { background: #52525b; }
-    input { flex: 1; background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 10px 14px; color: #fff; outline: none; }
+    .me { align-self: flex-end; background: var(--me-bg); color: var(--me-text); border-bottom-right-radius: 4px; }
+    .stranger { align-self: flex-start; background: var(--stranger-bg); color: var(--stranger-text); border-bottom-left-radius: 4px; }
+    .system { align-self: center; font-size: 0.85rem; color: var(--subtle); margin: 6px 0; }
+    #typing { padding: 0 20px 8px; font-size: 0.8rem; color: var(--subtle); height: 22px; }
+    .controls {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    button { padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background 0.2s ease, opacity 0.2s ease; }
+    #nextBtn { background: var(--next-bg); color: var(--next-text); }
+    #nextBtn:hover { background: var(--next-hover); }
+    input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      outline: none;
+    }
+    input::placeholder { color: var(--subtle); }
     input:disabled { opacity: 0.5; }
-    #sendBtn { background: #2563eb; color: #fff; }
+    #sendBtn { background: var(--btn-bg); color: var(--btn-text); }
     #sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Alt köşe araçları (Masaüstünde sol ve sağ alt köşeye sabit) */
+    .corner-bar {
+      width: 100%;
+      max-width: 680px;
+      padding: 6px 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theme-btn {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .theme-btn:hover { transform: scale(1.12); }
+    .theme-btn.active {
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
+    }
+    .swatch-dark { background: #111113; }
+    .swatch-light { background: #ffffff; }
+    .swatch-navy { background: #0f2a52; }
+    .swatch-pink { background: #f472b6; }
+
+    .handwriting-note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      user-select: none;
+    }
+
+    @media (min-width: 980px) {
+      .corner-bar {
+        position: fixed;
+        bottom: 18px;
+        left: 0;
+        right: 0;
+        max-width: none;
+        padding: 0 24px;
+        pointer-events: none;
+      }
+      .theme-switcher, .handwriting-note {
+        pointer-events: auto;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <h1>İki Yabancı</h1>
+        <h1>Rastgele-TR</h1>
         <div class="online-badge">
           <span class="dot"></span>
           <span><strong id="onlineCount">0</strong> çevrimiçi</span>
@@ -53,9 +241,34 @@
     </div>
   </div>
 
+  <div class="corner-bar">
+    <div class="theme-switcher" aria-label="Tema seçimi">
+      <button class="theme-btn swatch-dark active" data-theme-value="dark" title="Siyah" aria-label="Siyah tema"></button>
+      <button class="theme-btn swatch-light" data-theme-value="light" title="Beyaz" aria-label="Beyaz tema"></button>
+      <button class="theme-btn swatch-navy" data-theme-value="navy" title="Koyu Mavi" aria-label="Koyu mavi tema"></button>
+      <button class="theme-btn swatch-pink" data-theme-value="pink" title="Pembe" aria-label="Pembe tema"></button>
+    </div>
+    <div class="handwriting-note">Circle6 app otw...</div>
+  </div>
+
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
   <script>
+    // KENDİ RENDER LİNKİNİ BURAYA YAPIŞTIR (sonda / işareti olmasın)
     const BACKEND_URL = "https://sohbet-sistem.onrender.com";
+
+    // Tema değiştirme ve tarayıcıda hatırlama
+    const themeButtons = document.querySelectorAll('.theme-btn');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('rastgele_theme', theme);
+      themeButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.themeValue === theme);
+      });
+    }
+    applyTheme(localStorage.getItem('rastgele_theme') || 'dark');
+    themeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeValue));
+    });
 
     const socket = io(
       window.location.hostname === "localhost" ? window.location.origin : BACKEND_URL
