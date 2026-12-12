@@ -41,7 +41,13 @@ io.use((socket, next) => {
 let waitingUser = null;
 const activePairs = new Map();
 
+function broadcastOnlineCount() {
+  io.emit('online_count', io.sockets.sockets.size);
+}
+
 io.on('connection', (socket) => {
+  broadcastOnlineCount();
+
   socket.on('find_partner', () => {
     disconnectPartner(socket);
 
@@ -79,6 +85,7 @@ io.on('connection', (socket) => {
       waitingUser = null;
     }
     disconnectPartner(socket);
+    broadcastOnlineCount();
   });
 });
 
